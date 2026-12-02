@@ -110,7 +110,7 @@ end
     )
     cost = gen["operation_cost"]
     @test cost["cost_type"] == "THERMAL"
-    @test cost["variable_operation_cost"]["variable_cost_type"] == "FUEL"
+    @test cost["variable_operation_cost"]["variable_cost_type"] == "ENERGY_INPUT"
     @test cost["variable_operation_cost"]["value_curve"]["curve_type"] == "INCREMENTAL"
     @test cost["variable_operation_cost"]["value_curve"]["function_data"]["x_coords"] isa
           Vector

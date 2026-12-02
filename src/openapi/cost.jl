@@ -233,7 +233,7 @@ function fuel_price(gen::NamedTuple)
     return _as_float(gen.fuel_price)
 end
 
-# The tables state heat rates in Btu/kWh (MBtu/MWh); the FuelCurve records MMBtu.
+# The tables state heat rates in Btu/kWh (MBtu/MWh); the EnergyInputCurve records MMBtu.
 const MBTU_TO_MMBTU = 1.0e-3
 
 """Heat-rate cost pairs with the heat rate in MMBtu/MWh."""
@@ -288,7 +288,7 @@ end
 """
 Thermal operation cost from heat-rate columns.
 
-Heat rates make this a `FuelCurve`: the value curve is in fuel per MW and the
+Heat rates make this an `EnergyInputCurve`: the value curve is in fuel per MW and the
 price converts it to money. `fixed` is on the same footing, hence the scaling.
 """
 function make_thermal_cost(
@@ -311,12 +311,12 @@ function make_thermal_cost(
     return PC.ThermalGenerationCost(;
         cost_type = "THERMAL",
         variable_operation_cost = PC.ProductionVariableCostCurve(
-            PC.FuelCurve(;
+            PC.EnergyInputCurve(;
                 value_curve = PC.ValueCurve(value_curve),
                 power_units = IC.UnitSystem("NATURAL_UNITS"),
-                variable_cost_type = "FUEL",
-                fuel_cost = price,
-                fuel_units = PC.FuelUnit("MMBTU"),
+                variable_cost_type = "ENERGY_INPUT",
+                energy_input_cost = price,
+                energy_input_units = PC.EnergyInputUnit("MMBTU"),
                 vom_cost = _vom_curve(gen),
             ),
         ),
@@ -371,7 +371,7 @@ function make_hydro_cost(
     return PC.HydroGenerationCost(;
         cost_type = "HYDRO_GEN",
         variable_operation_cost = PC.ProductionVariableCostCurve(
-            PC.FuelCurve(;
+            PC.EnergyInputCurve(;
                 value_curve = PC.ValueCurve(
                     _pwinc_value_curve(
                         gen,
@@ -379,9 +379,9 @@ function make_hydro_cost(
                     ),
                 ),
                 power_units = IC.UnitSystem("NATURAL_UNITS"),
-                variable_cost_type = "FUEL",
-                fuel_cost = price,
-                fuel_units = PC.FuelUnit("MMBTU"),
+                variable_cost_type = "ENERGY_INPUT",
+                energy_input_cost = price,
+                energy_input_units = PC.EnergyInputUnit("MMBTU"),
                 vom_cost = _vom_curve(gen),
             ),
         ),
