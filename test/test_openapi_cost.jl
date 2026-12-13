@@ -8,10 +8,10 @@
     cost = PDP.make_thermal_cost(data, gen)
     @test cost.cost_type == "THERMAL"
     @test cost.variable_operation_cost.value.variable_cost_type == "ENERGY_INPUT"
-    @test cost.variable_operation_cost.value.energy_input_cost > 0
+    @test cost.variable_operation_cost.value.energy_input_cost.value > 0
     # $/MMBtu in the table and in the model.
-    @test cost.variable_operation_cost.value.energy_input_cost ≈ gen.fuel_price
-    @test cost.variable_operation_cost.value.energy_input_units.value == "MMBTU"
+    @test cost.variable_operation_cost.value.energy_input_cost.value ≈ gen.fuel_price
+    @test cost.variable_operation_cost.value.energy_input_units == "MMBtu"
     @test cost.variable_operation_cost.value.power_units.value == "NATURAL_UNITS"
     # Heat rates give an incremental curve over the output points.
     @test cost.variable_operation_cost.value.value_curve.value.curve_type == "INCREMENTAL"
