@@ -145,8 +145,7 @@ function bus_csv_parser!(sys::OpenAPISystem, data::PowerSystemTableData)
         set_value!(ps_bus, :bustype, uppercase(bus.bus_type))
         set_value!(ps_bus, :area, area_id)
         set_value!(ps_bus, :load_zone, get_id(reg, "LoadZone", _zone_name(bus)))
-        set_value!(ps_bus, :angle, bus.angle, "rad")
-        set_value!(ps_bus, :magnitude, bus.voltage, "pu")
+        _set_voltage_setpoint!(ps_bus, uppercase(bus.bus_type), bus.voltage)
         set_value!(ps_bus, :base_voltage, bus.base_voltage, "kV")
         set_value!(
             ps_bus,
@@ -171,6 +170,14 @@ function bus_csv_parser!(sys::OpenAPISystem, data::PowerSystemTableData)
         end
 
         _add_fixed_admittance!(sys, reg, bus, get_value(ps_bus, :id), per_unit)
+    end
+    return
+end
+
+# A PV or REF bus holds its table voltage as the setpoint; a PQ bus has none.
+function _set_voltage_setpoint!(ps_bus, bustype::AbstractString, voltage)
+    if bustype in ("PV", "REF")
+        set_value!(ps_bus, :voltage_setpoint, voltage, "pu")
     end
     return
 end

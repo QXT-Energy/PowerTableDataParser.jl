@@ -45,13 +45,13 @@ end
     @test PDP.get_value(natural, :rating) ≈ 175.0
     @test PDP.get_value(per_unit, :rating) ≈ 1.75
 
-    # Angles are an absolute unit in both conventions.
+    # Bus voltages are pu on base_voltage in both conventions.
     natural_bus = _named(_system("NATURAL_UNITS"), "ACBus", "Abel")
     per_unit_bus = _named(_system("COMPONENT_BASE"), "ACBus", "Abel")
-    @test PDP.get_value(natural_bus, :angle) == PDP.get_value(per_unit_bus, :angle)
     @test PDP.get_value(natural_bus, :base_voltage) ==
           PDP.get_value(per_unit_bus, :base_voltage)
-    @test PDP.get_value(natural_bus, :magnitude) == PDP.get_value(per_unit_bus, :magnitude)
+    @test PDP.get_value(natural_bus, :voltage_setpoint) ==
+          PDP.get_value(per_unit_bus, :voltage_setpoint)
 end
 
 @testset "loads and reserves follow the descriptors' own targets" begin

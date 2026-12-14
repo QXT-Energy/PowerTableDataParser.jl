@@ -48,10 +48,8 @@ end
     abel = first(b for b in buses if PDP.get_value(b, :name) == "Abel")
     @test PDP.get_value(abel, :number) == 101
     @test PDP.get_value(abel, :base_voltage) ≈ 138.0
-    @test PDP.get_value(abel, :magnitude) ≈ 1.04777
-    # RTS states V Angle in degrees; ACBus.angle is declared rad.
-    @test PDP.get_value(abel, :angle) ≈ deg2rad(-7.74152)
-    @test PDP.get_value(abel, :angle, "deg") ≈ -7.74152
+    # Abel is a PV bus, so its table voltage is its setpoint.
+    @test PDP.get_value(abel, :voltage_setpoint) ≈ 1.04777
     limits = PDP.get_value(abel, :voltage_limits)
     @test limits.min ≈ 0.95
     @test limits.max ≈ 1.05
@@ -106,8 +104,6 @@ end
     PDP.set_value!(bus, :name, "Alber")
     PDP.set_value!(bus, :available, true)
     PDP.set_value!(bus, :bustype, "PQ")
-    PDP.set_value!(bus, :angle, 0.0, "rad")
-    PDP.set_value!(bus, :magnitude, 1.0, "pu")
     PDP.set_value!(bus, :base_voltage, 138.0, "kV")
     PDP.set_value!(bus, :voltage_limits, (min = 0.95, max = 1.05), "pu")
     PDP.add_component!(sys, bus)
